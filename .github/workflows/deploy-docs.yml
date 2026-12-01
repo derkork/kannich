@@ -29,7 +29,7 @@ jobs:
           fetch-depth: 0
 
       - name: Setup Zola
-        uses: taiki-e/install-action@1e29709c0ec63babbe8f266397a465f29a825f91 # v2
+        uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2
         with:
           tool: zola@0.22.1
 
