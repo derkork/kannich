@@ -43,7 +43,7 @@ jobs:
       # always pin actions to a SHA hash to mitigate against supply chain attacks
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
 
-      - uses: derkork/kannich-action@4d9359ec7acdedefb1a1742492673f1b7997dd5c # v1
+      - uses: derkork/kannich-action@4c72ee1cd8280bca530e66eb060f7716dbc8ff3b # v1.1.0
         with:
           image: derkork/kannich@sha256:7a2d1515c319af986d5b641ba39b4891d46d786bd8dbfbe2a9ea1e65cdfb08d2 # 0.12.1-0.10.1
           executions: |
@@ -54,7 +54,7 @@ jobs:
 You can pass additional environment variables to Kannich using the `env` input:
 
 ```yaml
-      - uses: derkork/kannich-action@4d9359ec7acdedefb1a1742492673f1b7997dd5c # v1
+      - uses: derkork/kannich-action@4c72ee1cd8280bca530e66eb060f7716dbc8ff3b # v1.1.0
         with:
           image: derkork/kannich@sha256:7a2d1515c319af986d5b641ba39b4891d46d786bd8dbfbe2a9ea1e65cdfb08d2 # 0.12.1-0.10.1
           executions: build
@@ -77,7 +77,7 @@ jobs:
       # always pin actions to a SHA hash to mitigate against supply chain attacks
       - uses: https://github.com/actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
 
-      - uses: https://github.com/derkork/kannich-forgejo-action@1884e1e3b5ee612779156766956318e627942840 # v1
+      - uses: https://github.com/derkork/kannich-forgejo-action@4f9aa4e350d4360cf201705160ad816a806cc0a3 # v1.1.0
         with:
           image: derkork/kannich@sha256:7a2d1515c319af986d5b641ba39b4891d46d786bd8dbfbe2a9ea1e65cdfb08d2 # 0.12.1-0.10.1
           executions: |
