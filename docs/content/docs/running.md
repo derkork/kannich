@@ -65,6 +65,36 @@ You can pass additional environment variables to Kannich using the `env` input:
 
 See the [kannich-action README](https://github.com/derkork/kannich-action) for a full list of inputs.
 
+### Forgejo Actions
+
+On Forgejo Actions, use the [kannich-forgejo-action](https://github.com/derkork/kannich-forgejo-action). It works like the GitHub action, but instead of going through `kannichw` it runs Kannich in a step that uses the Kannich image directly. This avoids starting a container from inside the job, and the image stays cached on the runner after the first pull. The action restores and saves Kannich's cache with the runner's built-in cache, so no extra setup is needed for that.
+
+```yaml
+jobs:
+  build:
+    runs-on: docker
+    steps:
+      # always pin actions to a SHA hash to mitigate against supply chain attacks
+      - uses: https://github.com/actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+
+      - uses: https://github.com/derkork/kannich-forgejo-action@1884e1e3b5ee612779156766956318e627942840 # v1
+        with:
+          image: derkork/kannich@sha256:7a2d1515c319af986d5b641ba39b4891d46d786bd8dbfbe2a9ea1e65cdfb08d2 # 0.12.1-0.10.1
+          executions: |
+            build
+            test
+```
+
+Forgejo resolves short action names like `actions/checkout` against the instance's own action mirror, not against GitHub, so use full URLs for actions hosted on GitHub.
+
+The runner needs a bit of configuration that a workflow can't provide itself:
+
+- **Privileged containers.** Kannich needs overlay mounts, so the runner must start containers privileged. Set `privileged: true` in the `container:` section of the runner's config file. Setting `--privileged` in the workflow's `container.options` doesn't work, the runner ignores it.
+- **Docker backend.** The job has to run in a container (a runner label like `docker:docker://node:24`), because the action's Kannich step is a `docker://` step. Labels that run on the host or in LXC don't support that.
+- **Node.js in the job image.** The cache steps are JavaScript actions. The usual job images (`node:*`, the `ubuntu-*` images from catthehacker) have it.
+
+The cache directory lives inside the workspace (`.kannich-cache` by default), because that is the only directory the Kannich step shares with the job. See the [kannich-forgejo-action README](https://github.com/derkork/kannich-forgejo-action) for a full list of inputs.
+
 ### GitLab CI
 
 Here is an example of how to run Kannich in GitLab CI:
